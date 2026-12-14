@@ -6,8 +6,8 @@ SRC="${ROOT_DIR}/engine/uttt_champion_v3.cpp"
 OUT_DIR="${ROOT_DIR}/docs/wasm"
 OUT_JS="${OUT_DIR}/uttt_engine.js"
 
-if ! command -v emcc >/dev/null 2>&1; then
-  echo "Error: emcc (Emscripten) not found in PATH." >&2
+if ! command -v em++ >/dev/null 2>&1; then
+  echo "Error: em++ (Emscripten) not found in PATH." >&2
   echo "Install emsdk: https://emscripten.org/docs/getting_started/downloads.html" >&2
   exit 1
 fi
@@ -15,7 +15,7 @@ fi
 mkdir -p "${OUT_DIR}"
 
 echo "Compiling ${SRC} -> ${OUT_JS} (+ uttt_engine.wasm)..."
-emcc "${SRC}" \
+em++ "${SRC}" \
   -O3 \
   -std=c++17 \
   -s WASM=1 \
@@ -23,6 +23,7 @@ emcc "${SRC}" \
   -s EXPORT_NAME="createUtttEngine" \
   -s EXPORTED_FUNCTIONS="['_compute_best_move','_reset_engine_cache']" \
   -s EXPORTED_RUNTIME_METHODS="['ccall']" \
+  -s STACK_SIZE=4194304 \
   -s ALLOW_MEMORY_GROWTH=1 \
   -s INITIAL_MEMORY=67108864 \
   -s ENVIRONMENT="worker,web" \
