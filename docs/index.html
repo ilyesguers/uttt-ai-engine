@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTTT Champion v3 — Top 21 CodinGame Legend AI</title>
+  <meta name="description" content="Play Ultimate Tic-Tac-Toe 100% client-side against UTTT Champion v3 — a MegaNNUE + PVS/LMR engine trained in ~1 hour of GPU self-play that climbed to Top 21 in the CodinGame Legend League." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cg stroke='%2322d3ee' stroke-width='3' opacity='0.85'%3E%3Cline x1='24' y1='10' x2='24' y2='54'/%3E%3Cline x1='40' y1='10' x2='40' y2='54'/%3E%3Cline x1='10' y1='24' x2='54' y2='24'/%3E%3Cline x1='10' y1='40' x2='54' y2='40'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation / Hero Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span class="center"></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>UTTT Champion <span>v3</span></h1>
+            <span class="pill pill-legend">Top 21 CodinGame Legend</span>
+            <span class="pill pill-compute">~1 hr GPU Self-Play</span>
+          </div>
+          <p class="brand-sub">Built purely for fun. Quantized MegaNNUE + PVS/LMR running 100% client-side in your browser.</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-stats-modal" class="btn btn-accent" type="button">
+          <span class="pulse-dot"></span>
+          <span>1-Hour to Top 21 Legend</span>
+        </button>
+        <a class="btn btn-icon" href="https://github.com/ilyesguers/uttt-ai-engine" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" aria-label="View Source on GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+        </a>
+        <button id="btn-sound" class="btn btn-icon" type="button" title="Toggle Sound FX" aria-label="Toggle Sound FX">
+          <svg id="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Arena -->
+  <main class="arena">
+    <!-- Left Stage: Status Bar + Eval Bar + 9x9 Ultimate Board -->
+    <section class="board-stage">
+      <div class="status-strip">
+        <div class="turn-status">
+          <span id="status-dot" class="status-dot dot-x"></span>
+          <span id="status-text" class="status-text">Your Turn (X)</span>
+          <span id="sub-hint" class="sub-hint">Free Choice — Any Open Sub-Board</span>
+        </div>
+        <div class="macro-score" title="Sub-boards won">
+          <span class="score-chip chip-x">X <strong id="score-x">0</strong></span>
+          <span class="score-sep">/</span>
+          <span class="score-chip chip-o">O <strong id="score-o">0</strong></span>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <!-- Vertical Stockfish-style Evaluation Bar -->
+        <div class="eval-bar-wrap" title="MegaNNUE Position Evaluation (+ favors X, - favors O)">
+          <div class="eval-label-top">X</div>
+          <div class="eval-track">
+            <div id="eval-fill-o" class="eval-fill-o" style="height: 50%;"></div>
+            <div class="eval-midline"></div>
+          </div>
+          <div id="eval-bar-readout" class="eval-bar-readout">0.00</div>
+          <div class="eval-label-bot">O</div>
+        </div>
+
+        <!-- 9x9 Ultimate Tic-Tac-Toe Board -->
+        <div class="board-frame">
+          <div id="uttt-board" class="uttt-board" role="grid" aria-label="Ultimate Tic-Tac-Toe 9 by 9 Board"></div>
+
+          <!-- Game Over Glass Overlay -->
+          <div id="gameover-overlay" class="gameover-overlay hidden" role="status" aria-live="polite">
+            <div class="gameover-card">
+              <div id="gameover-badge" class="gameover-badge">MATCH COMPLETE</div>
+              <h2 id="gameover-title">X Wins!</h2>
+              <p id="gameover-reason">Three sub-boards aligned on the macro grid.</p>
+              <div class="gameover-actions">
+                <button id="btn-overlay-rematch" class="btn btn-primary" type="button">Play Again</button>
+                <button id="btn-overlay-inspect" class="btn btn-ghost" type="button">Inspect Board</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Engine Telemetry & Controls Cockpit -->
+    <aside class="cockpit">
+      <!-- Engine Identity Card -->
+      <div class="panel engine-card">
+        <div class="panel-header">
+          <span class="panel-label">ACTIVE ENGINE</span>
+          <span id="engine-badge" class="engine-badge badge-loading">
+            <span class="badge-dot"></span>
+            <span id="engine-badge-text">Booting Worker...</span>
+          </span>
+        </div>
+        <div class="arch-tags">
+          <span class="tag">MegaNNUE 198→128→32→1</span>
+          <span class="tag">int8 Quantized</span>
+          <span class="tag">PVS + LMR + TT</span>
+          <span class="tag">Elo 3,088</span>
+        </div>
+      </div>
+
+      <!-- Live AI Telemetry Panel -->
+      <div class="panel telemetry-card">
+        <div class="panel-header">
+          <span class="panel-label">LIVE SEARCH TELEMETRY</span>
+          <span id="telemetry-state" class="telemetry-state">IDLE</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="metric-tile">
+            <span class="metric-lbl">NNUE Eval</span>
+            <span id="tel-eval" class="metric-val mono">0.00</span>
+            <span id="tel-eval-sub" class="metric-sub">Even position</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-lbl">Search Depth</span>
+            <span id="tel-depth" class="metric-val mono">—</span>
+            <span id="tel-depth-sub" class="metric-sub">Iterative deepening</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-lbl">Throughput</span>
+            <span id="tel-nps" class="metric-val mono">—</span>
+            <span id="tel-nodes-sub" class="metric-sub">0 nodes</span>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-lbl">Think Time</span>
+            <span id="tel-time" class="metric-val mono">—</span>
+            <span id="tel-budget-sub" class="metric-sub">Budget: 150ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Controls Card -->
+      <div class="panel controls-card">
+        <div class="control-group">
+          <label class="control-label">Play Side</label>
+          <div class="segmented" role="group" aria-label="Choose your side">
+            <button id="side-x" class="seg-btn active" type="button" data-side="0">Play as X <span class="seg-hint">(1st)</span></button>
+            <button id="side-o" class="seg-btn" type="button" data-side="1">Play as O <span class="seg-hint">(2nd)</span></button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">AI Think Budget</label>
+          <div class="segmented segmented-3" role="group" aria-label="AI Think Time">
+            <button class="seg-btn" type="button" data-budget="50">Blitz<span class="seg-sub">50ms</span></button>
+            <button class="seg-btn active" type="button" data-budget="150">Standard<span class="seg-sub">150ms</span></button>
+            <button class="seg-btn" type="button" data-budget="500">Legend<span class="seg-sub">500ms</span></button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-undo" class="btn btn-secondary" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            <span>Undo</span>
+          </button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            <span>Reset Game</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Move Log + Quick Rules -->
+      <div class="panel log-card">
+        <div class="panel-header">
+          <span class="panel-label">MOVE LOG</span>
+          <span id="move-count" class="mono muted-count">0 plies</span>
+        </div>
+        <div id="move-log" class="move-log">
+          <div class="move-log-empty">Click any highlighted square to start the match.</div>
+        </div>
+        <details class="rules-box">
+          <summary>Ultimate Tic-Tac-Toe Rules</summary>
+          <ul>
+            <li>The cell you pick inside a 3×3 sub-board sends your opponent to the <strong>matching sub-board</strong> on the 9×9 grid.</li>
+            <li>If that target sub-board is already won or full, the opponent gets a <strong>free move</strong> on any open sub-board.</li>
+            <li>Win 3 sub-boards in a row (or hold the most sub-boards if all 9 close) to win the match.</li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Interactive "1-Hour to Top 21 Legend" Telemetry Modal -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">COMPUTE-CAPPED SELF-PLAY EXPERIMENT</div>
+          <h2 id="modal-title">~1 Hour to Top 21 in the CodinGame Legend League</h2>
+        </div>
+        <button id="btn-close-modal" class="btn btn-icon" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-kpis">
+        <div class="kpi-box kpi-emerald">
+          <span class="kpi-label">CodinGame Rank</span>
+          <span class="kpi-value mono">Top 21</span>
+          <span class="kpi-sub">Legend League</span>
+        </div>
+        <div class="kpi-box kpi-cyan">
+          <span class="kpi-label">Peak Internal Elo</span>
+          <span class="kpi-value mono">3,088</span>
+          <span class="kpi-sub">From 1,366 (+1,722 Elo)</span>
+        </div>
+        <div class="kpi-box kpi-violet">
+          <span class="kpi-label">Self-Play Volume</span>
+          <span class="kpi-value mono">4.85M</span>
+          <span class="kpi-sub">2-ply GPU games (9,475 gens)</span>
+        </div>
+        <div class="kpi-box kpi-amber">
+          <span class="kpi-label">Compute Budget</span>
+          <span class="kpi-value mono">~1 Hour</span>
+          <span class="kpi-sub">Still climbing +14.0 Elo/min</span>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+        <div class="chart-toolbar">
+          <span class="chart-title">Live Data from <code>data/elo_log.json</code> — Hover Curve to Inspect Promotions</span>
+          <div class="chart-legend">
+            <span><i class="leg-dot leg-cyan"></i>MegaNNUE Elo</span>
+            <span><i class="leg-dot leg-green"></i>47 Champion Promotions</span>
+            <span><i class="leg-dash leg-amber"></i>Unexhausted Scaling Slope</span>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="elo-canvas" width="900" height="360"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+
+      <div class="story-callout">
+        <h3>Why Training Stopped at ~1 Hour (Massive Scaling Headroom)</h3>
+        <p>
+          This engine was built purely for fun and engineering curiosity—not as a multi-week cluster grind.
+          Running batched 2-ply PyTorch self-play with 8× dihedral symmetry augmentation and mirrored 512-game promotion arenas on a single Colab GPU,
+          the network promoted <strong>47 consecutive champions</strong> (including 3 back-to-back promotions in the final 150 generations).
+          When stopped around the 1-hour mark (74m main marathon / 97m total across resumed Colab sessions), the Elo curve showed
+          <strong>zero saturation</strong> and was still climbing at <strong>+14.0 Elo/min (+277 Elo per 1M games)</strong>—demonstrating huge headroom to scale lightyears stronger with additional hours of compute.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

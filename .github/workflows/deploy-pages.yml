@@ -1,0 +1,55 @@
+name: Build WASM Engine & Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sanity-check native C++17 build (g++)
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra engine/uttt_champion_v3.cpp -o /tmp/uttt_v3
+          printf -- "-1 -1\n81\n" > /tmp/turn0.in
+          python3 -c 'print("\n".join(f"{r} {c}" for r in range(9) for c in range(9)))' >> /tmp/turn0.in
+          /tmp/uttt_v3 < /tmp/turn0.in
+
+      - name: Set up Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+
+      - name: Compile v3 C++ Engine to WebAssembly
+        run: |
+          chmod +x engine/build_wasm.sh
+          ./engine/build_wasm.sh
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

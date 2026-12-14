@@ -1,0 +1,41 @@
+# Compiled native C++ binaries & build artifacts
+*.exe
+*.out
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+build/
+uttt_bot*
+uttt_v1
+uttt_v2
+uttt_v3
+
+# Generated WebAssembly artifacts (compiled automatically by GitHub Actions on deploy)
+docs/wasm/uttt_engine.js
+docs/wasm/uttt_engine.wasm
+
+# Heavy PyTorch training checkpoints (v3 quantized int8 weights are embedded inside engine/uttt_champion_v3.cpp)
+*.pt
+*.pth
+*.ckpt
+training/checkpoints/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+.ipynb_checkpoints/
+
+# IDE & OS clutter
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

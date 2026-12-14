@@ -1,0 +1,2 @@
+# Compiled WebAssembly artifacts (uttt_engine.js, uttt_engine.wasm) are generated here
+# by engine/build_wasm.sh or automatically during GitHub Pages deployment.
