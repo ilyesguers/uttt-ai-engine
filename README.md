@@ -21,11 +21,6 @@ No multi-week cluster grind. No external runtime libraries. Just batched PyTorch
 - **Dual-Mode Engine:** Automatically loads the true native C++17 WebAssembly binary (`C++ WASM`) compiled by GitHub Actions on deploy, with a bit-faithful, zero-allocation TypedArray JS port of the exact v3 MegaNNUE weights as an instant zero-setup fallback.
 - **Live Telemetry:** Real-time evaluation bar, completed search depth, nodes/sec throughput, think time budget (`Blitz 50ms` / `Standard 150ms` / `Legend 500ms`), and an interactive Elo chart rendered directly from `docs/data/elo_log.json`.
 
-<!-- Drop your gameplay capture & CodinGame Legend leaderboard proof into assets/ and uncomment below -->
-| Live Web Arena Demo | CodinGame Legend League Proof |
-| :---: | :---: |
-| *Placeholder: `assets/gameplay_demo.gif`* | *Placeholder: `assets/codingame_legend_top21.png`* |
-
 ---
 
 ## Elo Progression & Scaling Headroom
