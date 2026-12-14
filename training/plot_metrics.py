@@ -172,7 +172,7 @@ def render_with_matplotlib(
 
     ax1.scatter([v3_pt["games_m"]], [v3_pt["elo"]], s=130, color="#10b981", edgecolors="#ffffff", linewidths=1.6, zorder=7)
     ax1.annotate(
-        "v3 Legend Export (Gen 9,400)\n3,088 Elo | Top 21 CodinGame Legend\n4.81M games | ~1 hr GPU self-play",
+        "v3 Legend Export (Gen 9,400)\n3,088 Elo | CodinGame Legend League\n4.81M games | ~1 hr GPU self-play",
         xy=(v3_pt["games_m"], v3_pt["elo"]),
         xytext=(3.28, 3190),
         fontsize=10,
@@ -198,7 +198,7 @@ def render_with_matplotlib(
     ax1.set_xlabel("Cumulative 2-Ply GPU Self-Play Games (Millions)", fontsize=11, labelpad=8)
     ax1.set_ylabel("Internal Mirrored-Arena Elo", fontsize=11, labelpad=8)
     ax1.set_title(
-        "UTTT MegaNNUE Self-Play Progression — ~1 Hour to Top 21 CodinGame Legend",
+        "UTTT MegaNNUE Self-Play Progression — ~1 Hour to CodinGame Legend League",
         fontsize=15.5,
         fontweight="bold",
         color="#f8fafc",
@@ -332,7 +332,7 @@ def render_with_pillow(
         draw.text((48 * S, 24 * S), "UTTT MegaNNUE — Self-Play Scaling Progression", fill=(248, 250, 252, 255), font=f_title)
         draw.text(
             (48 * S, 62 * S),
-            "~1 Hour GPU Self-Play  |  4.85M 2-Ply Games  |  47 Champion Promotions  |  Top 21 CodinGame Legend League",
+            "~1 Hour GPU Self-Play  |  4.85M 2-Ply Games  |  47 Champion Promotions  |  CodinGame Legend League",
             fill=(148, 163, 184, 255),
             font=f_sub,
         )
@@ -340,7 +340,7 @@ def render_with_pillow(
         # Top-right KPI pills
         kpis = [
             ("PEAK ELO", "3,088", (52, 211, 153, 255), (6, 78, 59, 130), (16, 185, 129, 200)),
-            ("CODINGAME", "TOP 21", (56, 189, 248, 255), (12, 45, 72, 145), (56, 189, 248, 200)),
+            ("CODINGAME", "LEGEND", (56, 189, 248, 255), (12, 45, 72, 145), (56, 189, 248, 200)),
             ("COMPUTE", "~1 HR", (251, 191, 36, 255), (69, 42, 9, 145), (245, 158, 11, 200)),
         ]
         kx = 1135 * S
@@ -479,7 +479,7 @@ def render_with_pillow(
         draw.line([(lx - 9 * S, ly - 5 * S), (b_v3[2], b_v3[3] - 28 * S)], fill=(52, 211, 153, 255), width=4)
         draw.rounded_rectangle(b_v3, radius=10 * S, fill=(6, 62, 47, 235), outline=(16, 185, 129, 255), width=3)
         draw.text((b_v3[0] + 14 * S, b_v3[1] + 10 * S), "v3 Legend Export  (Gen 9,400)", fill=(236, 253, 245, 255), font=f_anno_b)
-        draw.text((b_v3[0] + 14 * S, b_v3[1] + 35 * S), "3,088 Elo  ->  Top 21 CodinGame Legend", fill=(110, 231, 183, 255), font=f_anno)
+        draw.text((b_v3[0] + 14 * S, b_v3[1] + 35 * S), "3,088 Elo  ->  CodinGame Legend League", fill=(110, 231, 183, 255), font=f_anno)
         draw.text((b_v3[0] + 14 * S, b_v3[1] + 58 * S), "4.81M games  |  ~1 hr GPU self-play", fill=(209, 250, 229, 255), font=f_anno)
 
         # Headroom callout box on right

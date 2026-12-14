@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UTTT Champion v3 — Top 21 CodinGame Legend AI</title>
-  <meta name="description" content="Play Ultimate Tic-Tac-Toe 100% client-side against UTTT Champion v3 — a MegaNNUE + PVS/LMR engine trained in ~1 hour of GPU self-play that climbed to Top 21 in the CodinGame Legend League." />
+  <title>UTTT Champion v3 — CodinGame Legend League AI</title>
+  <meta name="description" content="Play Ultimate Tic-Tac-Toe 100% client-side against UTTT Champion v3 — a MegaNNUE + PVS/LMR engine trained in ~1 hour of GPU self-play to reach the CodinGame Legend League." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cg stroke='%2322d3ee' stroke-width='3' opacity='0.85'%3E%3Cline x1='24' y1='10' x2='24' y2='54'/%3E%3Cline x1='40' y1='10' x2='40' y2='54'/%3E%3Cline x1='10' y1='24' x2='54' y2='24'/%3E%3Cline x1='10' y1='40' x2='54' y2='40'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%2310b981'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,7 @@
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>UTTT Champion <span>v3</span></h1>
-            <span class="pill pill-legend">Top 21 CodinGame Legend</span>
+            <span class="pill pill-legend">CodinGame Legend League</span>
             <span class="pill pill-compute">~1 hr GPU Self-Play</span>
           </div>
           <p class="brand-sub">Built purely for fun. Quantized MegaNNUE + PVS/LMR running 100% client-side in your browser.</p>
@@ -38,7 +38,7 @@
       <div class="topbar-actions">
         <button id="btn-stats-modal" class="btn btn-accent" type="button">
           <span class="pulse-dot"></span>
-          <span>1-Hour to Top 21 Legend</span>
+          <span>1-Hour to Legend League</span>
         </button>
         <a class="btn btn-icon" href="https://github.com/ilyesguers/uttt-ai-engine" target="_blank" rel="noopener noreferrer" title="View Source on GitHub" aria-label="View Source on GitHub">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -211,13 +211,13 @@
     </aside>
   </main>
 
-  <!-- Interactive "1-Hour to Top 21 Legend" Telemetry Modal -->
+  <!-- Interactive "1-Hour to CodinGame Legend League" Telemetry Modal -->
   <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel">
       <div class="modal-header">
         <div>
           <div class="modal-kicker">COMPUTE-CAPPED SELF-PLAY EXPERIMENT</div>
-          <h2 id="modal-title">~1 Hour to Top 21 in the CodinGame Legend League</h2>
+          <h2 id="modal-title">~1 Hour to the CodinGame Legend League</h2>
         </div>
         <button id="btn-close-modal" class="btn btn-icon" type="button" aria-label="Close modal">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -226,9 +226,9 @@
 
       <div class="modal-kpis">
         <div class="kpi-box kpi-emerald">
-          <span class="kpi-label">CodinGame Rank</span>
-          <span class="kpi-value mono">Top 21</span>
-          <span class="kpi-sub">Legend League</span>
+          <span class="kpi-label">CodinGame League</span>
+          <span class="kpi-value mono">Legend</span>
+          <span class="kpi-sub">Highest Competitive Tier</span>
         </div>
         <div class="kpi-box kpi-cyan">
           <span class="kpi-label">Peak Internal Elo</span>

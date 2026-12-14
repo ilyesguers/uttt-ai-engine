@@ -664,7 +664,7 @@
   });
 
   // ============================================================
-  // INTERACTIVE "1-HOUR TO TOP 21 LEGEND" ELO CHART MODAL
+  // INTERACTIVE "1-HOUR TO CODINGAME LEGEND LEAGUE" ELO CHART MODAL
   // ============================================================
   let chartPoints = [];
   let chartMeta = null;

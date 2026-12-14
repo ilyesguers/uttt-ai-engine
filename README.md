@@ -1,13 +1,13 @@
 # UTTT Champion v3 — Neural Ultimate Tic-Tac-Toe Engine
 
-[![CodinGame Rank](https://img.shields.io/badge/CodinGame-Top%2021%20Legend-10b981?style=for-the-badge)](https://www.codingame.com/multiplayer/bot-programming/tic-tac-toe)
+[![CodinGame League](https://img.shields.io/badge/CodinGame-Legend%20League-10b981?style=for-the-badge)](https://www.codingame.com/multiplayer/bot-programming/tic-tac-toe/leaderboard)
 [![Training Time](https://img.shields.io/badge/Training-~1%20Hour%20GPU-f59e0b?style=for-the-badge)](#elo-progression--scaling-headroom)
 [![C++17](https://img.shields.io/badge/Engine-C%2B%2B17%20AVX2%2FFMA-0284c7?style=for-the-badge)](engine/uttt_champion_v3.cpp)
 [![PyTorch CUDA](https://img.shields.io/badge/Self--Play-PyTorch%20%2F%20CUDA-ee4c2c?style=for-the-badge)](training/01_marathon_selfplay_training.ipynb)
 [![NNUE](https://img.shields.io/badge/Architecture-Incremental%20NNUE-8b5cf6?style=for-the-badge)](#engine-evolution-v1--v2--v3)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22d3ee?style=for-the-badge)](https://ilyesguers.github.io/uttt-ai-engine/)
 
-> **Built purely for fun. Trained in ~1 hour on GPU, exported to standalone C++, and climbed straight to Top 21 in the CodinGame Legend League—with the Elo curve still pointing steeply upward.**
+> **Built purely for fun. Trained in ~1 hour on GPU, exported to standalone C++, and climbed straight to the CodinGame Legend League—with the Elo curve still pointing steeply upward.**
 
 No multi-week cluster grind. No external runtime libraries. Just batched PyTorch/CUDA self-play, an int8-quantized **MegaNNUE** (`198 → 128 → 32 → 1`) packed directly into a single `<60 KB` C++17 file, and a tight bitboard alpha-beta engine (`PVS + LMR + AVX2/FMA`) that plays full Ultimate Tic-Tac-Toe in milliseconds—locally, on CodinGame, or 100% client-side in your browser.
 
@@ -20,6 +20,20 @@ No multi-week cluster grind. No external runtime libraries. Just batched PyTorch
 - **100% Client-Side Execution:** Runs inside a dedicated Web Worker (`docs/js/engine_worker.js`) to keep the UI locked at 60 FPS.
 - **Dual-Mode Engine:** Automatically loads the true native C++17 WebAssembly binary (`C++ WASM`) compiled by GitHub Actions on deploy, with a bit-faithful, zero-allocation TypedArray JS port of the exact v3 MegaNNUE weights as an instant zero-setup fallback.
 - **Live Telemetry:** Real-time evaluation bar, completed search depth, nodes/sec throughput, think time budget (`Blitz 50ms` / `Standard 150ms` / `Legend 500ms`), and an interactive Elo chart rendered directly from `docs/data/elo_log.json`.
+
+---
+
+## Verified Achievement
+
+Promoted to the **CodinGame Legend League** (the highest competitive tier, above Wood → Bronze → Silver → Gold) after ~1 hour of GPU self-play training:
+
+<p align="center">
+  <img src="assets/legend_league.png" alt="CodinGame Ultimate Tic-Tac-Toe Legend League Promotion" width="340" />
+</p>
+
+<p align="center">
+  <a href="https://www.codingame.com/multiplayer/bot-programming/tic-tac-toe/leaderboard"><strong>View Official CodinGame Ultimate Tic-Tac-Toe Leaderboard →</strong></a>
+</p>
 
 ---
 
@@ -44,7 +58,7 @@ flowchart LR
     A["PyTorch / CUDA Self-Play<br/>(512 Parallel 2-Ply Games + 8x Symmetry)"] --> B["Mirrored Arena & HoF<br/>(512-Game Eval, >=53.5% Gate)"]
     B --> C["Quantized NNUE Export<br/>(int8 + Base64, 29,632 Bytes)"]
     C --> D["Standalone C++17 Engine<br/>(Incremental NNUE + AVX2 + PVS/LMR)"]
-    D --> E["CodinGame stdin/stdout<br/>(Top 21 Legend League)"]
+    D --> E["CodinGame stdin/stdout<br/>(CodinGame Legend League)"]
     D --> F["Emscripten WASM / JS Worker<br/>(Zero-Backend Browser Engine)"]
     F --> G["GitHub Pages Web UI<br/>(9x9 Board + Live Telemetry)"]
 ```
@@ -88,7 +102,7 @@ Measured on single-core Colab CPU under CodinGame's strict 1000ms first-turn / 1
 ```text
 .
 ├── engine/
-│   ├── uttt_champion_v3.cpp        # Flagship Top 21 Legend engine (CodinGame + #ifdef __EMSCRIPTEN__)
+│   ├── uttt_champion_v3.cpp        # Flagship CodinGame Legend League engine (CodinGame + #ifdef __EMSCRIPTEN__)
 │   ├── build_wasm.sh               # Emscripten -O3 build script -> docs/wasm/uttt_engine.{js,wasm}
 │   └── legacy/
 │       ├── uttt_champion_v1.cpp    # TinyNNUE baseline (64 hidden)
@@ -109,7 +123,8 @@ Measured on single-core Colab CPU under CodinGame's strict 1000ms first-turn / 1
 │   ├── data/elo_log.json           # Live training data rendered in the browser modal
 │   └── wasm/                       # Target directory for compiled uttt_engine.{js,wasm}
 ├── assets/
-│   └── elo_progression.png         # High-DPI dark-mode Elo & arena progression chart
+│   ├── elo_progression.png         # High-DPI dark-mode Elo & arena progression chart
+│   └── legend_league.png           # Official CodinGame Legend League promotion screenshot
 └── .github/workflows/
     └── deploy-pages.yml            # Auto-builds C++ -> WASM via emsdk & deploys docs/ to Pages
 ```

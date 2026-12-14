@@ -7,7 +7,7 @@
  *
  * Mode 2 (Zero-setup automatic fallback):
  *   Faithful, zero-allocation TypedArray JavaScript port of uttt_champion_v3.cpp:
- *   - Exact Top 21 Legend MegaNNUE int8 weights (198 -> 128 -> 32 -> 1, 29,633 params)
+ *   - Exact CodinGame Legend League MegaNNUE int8 weights (198 -> 128 -> 32 -> 1, 29,633 params)
  *   - Incremental dual-perspective accumulator updates in applyMove()
  *   - Iterative Deepening Negamax + PVS + LMR + Killer + History + 262K Zobrist TT
  */
